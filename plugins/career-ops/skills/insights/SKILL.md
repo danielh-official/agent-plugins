@@ -28,6 +28,11 @@ shell and `git` or a GitHub tool or app connection. Get the latest default
 branch, then confirm the saved directory contains `CAREER-OPS.md`. If it does
 not, follow **Moved or missing folder** below.
 
+Before any write that adds or changes contact details (any file in `contacts/`,
+or a person's email, phone or LinkedIn anywhere), check that the repository is
+private. If it is public, or you cannot tell, stop before writing, say which,
+and ask the user.
+
 For either source, if the connection is missing, access is denied, or the
 expected structure cannot be found, stop before reading or writing data and
 explain which connection or access is required.

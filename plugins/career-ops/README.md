@@ -2,8 +2,8 @@
 
 Two skills for the Career Ops job-search tracker, packaged for Claude and
 Codex/ChatGPT. `insights` reads and updates the tracker. `set-source` chooses
-where the tracker's data lives and checks it is reachable; Notion is the only
-supported source for now.
+where the tracker's data lives and checks it is reachable: Notion, or a private
+GitHub repository with an optional directory path.
 
 ## Layout
 
@@ -22,16 +22,17 @@ See the [master README](../../README.md) for installation and full validation.
 
 ## Requirements
 
-- **The host agent must have the Notion MCP server (or an equivalent Notion
-  app connection) installed and authenticated.** This plugin cannot work
-  without it: it ships only skills, no Notion tools. This applies to every
-  client (Claude Code, Codex, Antigravity CLI), so connect Notion in each one
-  separately.
-- Access to a **Career Ops** page containing **Profile**, **Jobs**, **Events**,
-  **Contacts**, and **Notes**
+The plugin ships only skills, no Notion or GitHub tools. Set up access for your
+chosen source in each client (Claude Code, Codex, Antigravity CLI, web apps).
 
-The plugin discovers this structure by exact page and database name. It does
-not bundle a Notion connection or store workspace identifiers.
+**Notion:** the Notion MCP server or app connection, with access to a
+**Career Ops** page containing **Profile**, **Jobs**, **Events**, **Contacts**,
+and **Notes**. The plugin finds this structure by exact page and database name.
+
+**GitHub repository:** a shell with `git` and push access, or a GitHub
+connection that can read, create and update files. Use a private repository.
+The tracker folder is marked by a `CAREER-OPS.md` file; if you move the folder,
+the skills search for that file and ask before using the new path.
 
 ## Editing and validation
 
@@ -82,10 +83,10 @@ disable the plugin first, then re-enable the standalone.
 
 ## Platform limitations
 
-The original skill wording is preserved. Its formula-field limitation, and 2Do assumption still require testing on ChatGPT.
-Do not invent replacements or change those instructions without approval.
+The Notion formula-field limitation and the 2Do assumption still require testing
+on ChatGPT. The GitHub source has not been tested in any client yet. Do not
+invent replacements or change those instructions without approval.
 
-The plugin bundles no Notion MCP server or app connection. Connect Notion
-independently in each client. An authentication policy in a marketplace does
-not establish a Notion connection. The skill checks connectivity and named
-workspace structure before attempting tracker operations.
+The plugin bundles no MCP server or app connection. An authentication policy in
+a marketplace does not establish one. The skills check connectivity and the
+named structure before attempting tracker operations.
